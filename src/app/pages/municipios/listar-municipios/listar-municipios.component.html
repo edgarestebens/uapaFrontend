@@ -1,0 +1,63 @@
+
+<div class="container">
+  <div class="row" style="margin-bottom: 20px;">
+
+    <div class="col-md-4 col-xs-4">
+      <label>Departamentos</label>
+      <select class="form-control" [(ngModel)]="departamento">
+        <option value=""></option>
+        <option *ngFor="let item of departamentos" value="{{item.Codigo}}">
+          {{item.Descripcion}}
+        </option>
+      </select>
+    </div>
+    <div class="col-md-2" style="margin-top: 30px;">
+      <input type="button" class="form-control btn btn-primary" (click)="buscar()"
+        value="buscar">
+    </div>
+
+
+  </div>
+</div>
+
+<form [formGroup]="cargarform" method="post" (keydown.enter)="$event.preventDefault()" (submit)="cargar()">
+<div class="container">
+  <div class="row" style="margin-bottom: 20px;">
+  <div class="col-md-2 col-xs-2" style="margin-right: 100px;">
+      <button type="button" mat-raised-button class="seleccionar-button" (click)="fileInput.click()">SELECCIONAR ARCHIVO</button>
+      <input type="file" #fileInput (change)="onFileSelected($event)" accept=".xls, .xlsx" style="display: none;" formControlName="archivo" >
+   </div>
+
+   <div class="col-md-2 col-xs-2">
+       <button mat-raised-button class="cargar-button">CARGAR</button>
+   </div>
+  </div>
+</div>
+
+
+
+
+
+</form>
+
+
+<div class="container">
+  <table mat-table [dataSource]="municipio" class="mat-elevation-z8">
+    <ng-container matColumnDef="codigo">
+      <th mat-header-cell *matHeaderCellDef> CÓDIGO </th>
+      <td mat-cell *matCellDef="let element"> {{element.Codigo}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="descripcion">
+      <th mat-header-cell *matHeaderCellDef>DESCRIPCIÓN</th>
+      <td mat-cell *matCellDef="let element"> {{element.Descripcion}} </td>
+    </ng-container>
+
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumnsMunicipio"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumnsMunicipio;"></tr>
+  </table>
+  <mat-paginator #MatPaginatormunicipio [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+</div>
+
+

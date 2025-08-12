@@ -1,0 +1,16 @@
+/* para enlaces */
+
+
+.seleccionar-button,
+.cargar-button  {
+  color: white !important;
+  border-radius: 20px;
+  background-color: #001a7e !important;
+  border: 1px solid #001a7e !important;
+  font-weight: 600; /* Aplica negrita */
+  font-size: 12px;
+  width: 250px;
+  height: 45px;
+  text-align: center;
+}
+
